@@ -1,0 +1,4 @@
+qrcode.min.js: QRCode for JavaScript (qrcodejs) 1.0.0 by davidshimjs, MIT License.
+https://github.com/davidshimjs/qrcodejs
+Self-hosted copy of https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js
+sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU

@@ -1,0 +1,358 @@
+{
+  "$comment": "Single source of truth for the website. Edit values here, then run `node tools/build.mjs` to regenerate every page, sitemap.xml, robots.txt, llms.txt and assets/js/config.js. Any value containing [square brackets], XXXX or DD/MM/YYYY is treated as a placeholder: it is highlighted on the page and left out of structured data until you replace it.",
+  "siteUrl": "https://fasiuddinadvocate.com",
+  "siteName": "Mohammed Fasi Uddin, Advocate",
+  "advocate": {
+    "name": "Mohammed Fasi Uddin",
+    "designation": "Advocate",
+    "chamberName": "Fasi Law Chamber",
+    "barCouncil": "Bar Council of Telangana",
+    "enrolmentNo": "TS/2153/2015",
+    "enrolmentDate": "2015",
+    "qualifications": [
+      "LL.B.",
+      "MBA"
+    ],
+    "memberships": [],
+    "alternateNames": [
+      "Mohammed Fasiuddin",
+      "Md. Fasiuddin",
+      "M. Fasi Uddin",
+      "Advocate Fasiuddin"
+    ],
+    "photo": "assets/img/advocate.webp",
+    "profiles": [
+      "https://www.google.com/maps?cid=12991820426173857430",
+      "https://www.youtube.com/@advocatefasiuddin3512"
+    ],
+    "youtube": "https://www.youtube.com/@advocatefasiuddin3512",
+    "chamberDescription": "Fasi Law Chamber is the chamber of Mohammed Fasi Uddin, LL.B., MBA, Advocate, enrolled with the Bar Council of Telangana (Enrolment No. TS/2153/2015) and in practice since 2015. The chamber is at LIC Colony, New Malakpet, Hyderabad. The advocate appears before the High Court for the State of Telangana, the City Civil Court, Hyderabad, the Nampally Criminal Courts and the Family Courts, Hyderabad. Areas of practice: criminal law, civil litigation, family law, property and revenue disputes, constitutional and writ petitions, and corporate advisory and documentation. Meetings at the chamber are by prior appointment. This profile is published for information only, in accordance with the Bar Council of India Rules.",
+    "experienceDisplay": "10+"
+  },
+  "contact": {
+    "phoneE164": "+918142550969",
+    "phoneDisplay": "+91 81425 50969",
+    "email": "fasiuddinadvocate@gmail.com",
+    "streetAddress": "LIC Colony, New Malakpet",
+    "locality": "Hyderabad",
+    "region": "Telangana",
+    "regionCode": "IN-TG",
+    "postalCode": "500059",
+    "country": "IN",
+    "countryName": "India",
+    "geo": {
+      "latitude": 17.364627,
+      "longitude": 78.5105598
+    },
+    "mapQuery": "Fasi law Chamber, LIC Colony, New Malakpet, Hyderabad, Telangana 500059",
+    "hoursDisplay": "Monday to Saturday, 10:00 AM to 6:00 PM",
+    "hoursNote": "Meetings at the chamber are by prior appointment.",
+    "hours": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "18:00"
+      }
+    ],
+    "googleMapsUrl": "https://www.google.com/maps?cid=12991820426173857430",
+    "uk": {
+      "label": "Clients in the United Kingdom",
+      "phoneE164": "+447385101549",
+      "phoneDisplay": "+44 7385 101549",
+      "email": "fasilawchamberuk@outlook.com"
+    }
+  },
+  "practiceAreas": [
+    {
+      "id": "civil-litigation",
+      "name": "Civil Litigation",
+      "summary": "Civil suits and appeals before the City Civil Court, Hyderabad and subordinate civil courts.",
+      "matters": [
+        "Suits for recovery of money",
+        "Specific performance and injunctions",
+        "Declaratory suits",
+        "Execution petitions and civil appeals"
+      ]
+    },
+    {
+      "id": "criminal-law",
+      "name": "Criminal Law",
+      "summary": "Criminal proceedings before the Metropolitan Criminal Courts at Nampally and the High Court.",
+      "matters": [
+        "Bail and anticipatory bail under the BNSS",
+        "Trial representation",
+        "Quash petitions under Section 528 BNSS",
+        "Criminal revisions and appeals"
+      ]
+    },
+    {
+      "id": "constitutional-writs",
+      "name": "Constitutional & Writ Petitions",
+      "summary": "Writ petitions under Article 226 before the High Court for the State of Telangana.",
+      "matters": [
+        "Service and employment matters",
+        "Land and municipal matters",
+        "Education and administrative matters",
+        "Writ appeals"
+      ]
+    },
+    {
+      "id": "family-law",
+      "name": "Family Law",
+      "summary": "Matrimonial and family proceedings before the Family Courts, Hyderabad.",
+      "matters": [
+        "Divorce and judicial separation",
+        "Maintenance",
+        "Child custody and guardianship",
+        "Protection under the Domestic Violence Act"
+      ]
+    },
+    {
+      "id": "property-revenue",
+      "name": "Property & Revenue Disputes",
+      "summary": "Title, possession and land-record matters, including proceedings before revenue authorities.",
+      "matters": [
+        "Title and partition suits",
+        "Registration and mutation issues",
+        "Land records under the Bhu Bharati framework",
+        "Encumbrance and title verification"
+      ]
+    },
+    {
+      "id": "corporate-advisory",
+      "name": "Corporate Advisory",
+      "summary": "Documentation and advisory work for businesses, firms and individuals.",
+      "matters": [
+        "Drafting and review of contracts",
+        "Partnership and shareholder agreements",
+        "Legal notices and replies",
+        "Lease and licence agreements"
+      ]
+    }
+  ],
+  "courts": [
+    {
+      "name": "High Court for the State of Telangana",
+      "locality": "Afzalgunj, Hyderabad",
+      "work": "Writ petitions, writ appeals, criminal petitions, bail applications and civil revisions."
+    },
+    {
+      "name": "City Civil Court, Hyderabad",
+      "locality": "Purana Haveli, Hyderabad",
+      "work": "Original civil suits, interlocutory applications, execution and civil appeals."
+    },
+    {
+      "name": "Nampally Criminal Courts",
+      "locality": "Nampally, Hyderabad",
+      "work": "Metropolitan Magistrate and Metropolitan Sessions Courts: bail, trials and criminal appeals."
+    }
+  ],
+  "awards": {
+    "$comment": "Event details from the Advocate Excellence Awards 2026 deck and poster. Set startDateISO (e.g. 2026-12-20T18:00:00+05:30) once the exact date is fixed: it turns on Event structured data and replaces date with the full date.",
+    "name": "Advocate Excellence Awards 2026",
+    "tagline": "An evening honouring the Bar",
+    "organisers": [
+      "Fasi Law Chamber",
+      "Serving Hearts Foundation"
+    ],
+    "organiser": "Fasi Law Chamber and Serving Hearts Foundation",
+    "managedBy": "Arrays Media",
+    "mediaPartners": [
+      "Urdu TV",
+      "DTV Networks",
+      "TV786 News"
+    ],
+    "host": {
+      "name": "Mohammed Fasi Uddin",
+      "role": "Advocate, Fasi Law Chamber"
+    },
+    "date": "December 2026",
+    "time": "6:00 PM onwards",
+    "startDateISO": "",
+    "endDateISO": "",
+    "venueName": "Taj Deccan",
+    "venueStreet": "Banjara Hills",
+    "venueLocality": "Hyderabad",
+    "guests": "300, by invitation",
+    "seatsNote": "Seats are limited to 300. Advance registration is required.",
+    "nominationDeadline": "Friday, 11 December 2026",
+    "nominationDeadlineISO": "2026-12-11T23:59:59+05:30",
+    "nominationPortalUrl": "https://script.google.com/macros/s/AKfycbyuyenYwxqkO_6jxLNGC-OfK402IY4lF6uqlRIWxGTFCvTRxhwfD8Y-WWhNblSQCYTV/exec",
+    "guestRegistrationUrl": "",
+    "contactPhoneE164": "+916301142050",
+    "contactPhoneDisplay": "+91 63011 42050",
+    "contactWhatsApp": "916301142050",
+    "contactEmail": "advocateexcellenceawards@gmail.com",
+    "stats": [
+      {
+        "value": "30",
+        "label": "awards: 15 for men, 15 for women"
+      },
+      {
+        "value": "15",
+        "label": "categories, each awarded to one man and one woman advocate"
+      },
+      {
+        "value": "3",
+        "label": "award groups"
+      },
+      {
+        "value": "300",
+        "label": "guests, by invitation"
+      }
+    ],
+    "pillars": [
+      {
+        "name": "Practitioners",
+        "text": "Advocates recognised for their work before the courts."
+      },
+      {
+        "name": "Emerging advocates",
+        "text": "Advocates in the early years of practice."
+      },
+      {
+        "name": "Service to society",
+        "text": "Legal work that widens access to justice."
+      }
+    ],
+    "groups": [
+      {
+        "id": "practice-excellence",
+        "name": "Practice Excellence",
+        "text": "Work in the courtroom, across seven fields of law.",
+        "categories": [
+          "Criminal Law",
+          "Civil Litigation",
+          "Family & Matrimonial Law",
+          "Property, Revenue & Land Law",
+          "Corporate & Commercial Law",
+          "Constitutional & Writ Law",
+          "Cyber & Technology Law"
+        ]
+      },
+      {
+        "id": "people-of-the-bar",
+        "name": "People of the Bar",
+        "text": "The people of the profession.",
+        "categories": [
+          "Young Advocate of the Year (under 35)",
+          "Woman Advocate of the Year",
+          "Senior Counsel Recognition",
+          "Lifetime Achievement Award"
+        ]
+      },
+      {
+        "id": "service-impact",
+        "name": "Service & Impact",
+        "text": "Service beyond the courtroom.",
+        "categories": [
+          "Pro Bono & Legal Aid Champion",
+          "NRI & Cross-border Legal Services Excellence",
+          "Emerging Law Chamber Award",
+          "Selection Committee’s Special Award"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "label": "Professional excellence and achievements",
+        "points": 30
+      },
+      {
+        "label": "Contribution to the legal fraternity",
+        "points": 25
+      },
+      {
+        "label": "Commitment to ethical practice",
+        "points": 20
+      },
+      {
+        "label": "Service to society and access to justice",
+        "points": 15
+      },
+      {
+        "label": "Leadership and lasting impact",
+        "points": 10
+      }
+    ],
+    "nominationSteps": [
+      {
+        "name": "Scan",
+        "text": "Scan the QR code with your phone camera, or open the nomination portal."
+      },
+      {
+        "name": "Find",
+        "text": "Search for each advocate by name or enrolment number."
+      },
+      {
+        "name": "Add",
+        "text": "Choose the award for each advocate, then submit once."
+      }
+    ],
+    "nominationNotes": [
+      "Free to nominate",
+      "Self-nominations welcome",
+      "A different advocate for each award"
+    ],
+    "schedule": [
+      {
+        "time": "6:00 PM",
+        "item": "Registration and welcome"
+      },
+      {
+        "time": "6:30 PM",
+        "item": "Lamp lighting and welcome address"
+      },
+      {
+        "time": "6:45 PM",
+        "item": "Chief guest address"
+      },
+      {
+        "time": "7:00 PM",
+        "item": "Awards I: Practice Excellence"
+      },
+      {
+        "time": "8:00 PM",
+        "item": "Keynote and short break"
+      },
+      {
+        "time": "8:20 PM",
+        "item": "Awards II: People of the Bar"
+      },
+      {
+        "time": "9:00 PM",
+        "item": "Awards III: Service & Impact"
+      },
+      {
+        "time": "9:45 PM",
+        "item": "Group photograph and vote of thanks"
+      },
+      {
+        "time": "10:00 PM",
+        "item": "Dinner and networking"
+      }
+    ]
+  },
+  "analyticsPortalUrl": "https://fasi-law-chamber.onrender.com",
+  "verification": {
+    "$comment": "Optional HTML-tag verification codes: Google Search Console (the content of google-site-verification) and Bing Webmaster Tools (the content of msvalidate.01). Not needed if the domain is verified through a DNS TXT record.",
+    "google": "",
+    "bing": ""
+  },
+  "analytics": {
+    "$comment": "Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Leave empty to load no analytics at all. When set, a consent banner is shown and Google's script loads only after the visitor chooses Allow.",
+    "ga4MeasurementId": "G-5NMG25F158"
+  },
+  "api": {
+    "$comment": "backend: 'node' posts to {base}/api/contact and {base}/api/award-registration; 'php' posts to {base}/send-mail.php. Leave base empty when the forms are served from the same origin as the backend.",
+    "backend": "node",
+    "base": ""
+  }
+}

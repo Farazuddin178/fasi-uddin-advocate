@@ -1,0 +1,123 @@
+<!--meta
+{
+  "title": "Contact the Chamber | Mohammed Fasi Uddin, Advocate, Hyderabad",
+  "description": "Chamber address, telephone, email and office hours of Mohammed Fasi Uddin, Advocate, Hyderabad, Telangana, with an inquiry form.",
+  "crumb": "Contact",
+  "priority": 0.8,
+  "changefreq": "yearly",
+  "scripts": ["assets/js/forms.js"]
+}
+-->
+    <section class="page-hero page-hero--center" aria-labelledby="page-title">
+      <div class="hero__ring hero__ring--b" aria-hidden="true"></div>
+      <div class="hero__watermark" aria-hidden="true"><span data-drift="-10">CONTACT</span><span></span></div>
+      <div class="container">
+        <div class="page-hero__intro">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+          <span class="eyebrow" data-reveal>Chamber Contact</span>
+          <h1 class="display" id="page-title" data-split>Contact the <em>chamber.</em></h1>
+          <p class="lede" data-reveal>Address, telephone, email and office hours of the chamber of {{advocate.name}}, Advocate, at {{contact.locality}}, {{contact.region}}.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush-top" aria-label="Ways to contact the chamber">
+      <div class="container">
+        <div class="methods" data-reveal-group>
+          <div class="method">
+            <i class="ph-light ph-phone method__icon" aria-hidden="true"></i>
+            <h2 class="h3">Telephone</h2>
+            <p>{{contact.hoursDisplay}}.</p>
+            <a class="method__value" href="tel:{{=contact.phoneE164}}">{{contact.phoneDisplay}}</a>
+          </div>
+          <div class="method">
+            <i class="ph-light ph-envelope-simple method__icon" aria-hidden="true"></i>
+            <h2 class="h3">Email</h2>
+            <p>For general inquiries and correspondence.</p>
+            <a class="method__value" href="mailto:{{=contact.email}}">{{contact.email}}</a>
+          </div>
+          <div class="method">
+            <i class="ph-light ph-map-pin method__icon" aria-hidden="true"></i>
+            <h2 class="h3">Chamber</h2>
+            <p>Visits by prior appointment.</p>
+            <address class="method__value">{{{html.address}}}</address>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush-top" aria-label="Inquiry form and office hours">
+      <div class="container contact-grid">
+        <form class="form-card" id="inquiry" data-form="contact" action="{{=urls.contactEndpoint}}" method="post" novalidate aria-labelledby="inquiry-title" tabindex="-1" data-reveal>
+          <h2 class="form-card__title" id="inquiry-title">Submit an inquiry</h2>
+          <p class="form-card__intro">Please share only general details here. Do not send confidential or sensitive information through this form. Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100">
+              <p class="field__error" id="c-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="254">
+              <p class="field__error" id="c-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone</label>
+              <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" data-validate="phone">
+              <p class="field__error" id="c-phone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-area">Subject / area of practice <span class="req" aria-hidden="true">*</span></label>
+              <select id="c-area" name="practiceArea" required>
+                <option value="">Select a subject</option>
+                {{{html.practiceOptions}}}
+              </select>
+              <p class="field__error" id="c-area-error" hidden></p>
+            </div>
+            <div class="field field--full">
+              <label for="c-message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="c-message" name="message" rows="7" required minlength="10" maxlength="5000" aria-describedby="c-message-hint"></textarea>
+              <p class="field__hint" id="c-message-hint">A brief, general description is enough (10 to 5,000 characters).</p>
+              <p class="field__error" id="c-message-error" hidden></p>
+            </div>
+            <div class="field field--full">
+              <label class="check" for="c-ack">
+                <input id="c-ack" name="acknowledgement" type="checkbox" value="yes" required>
+                <span>I understand that submitting this form does not create an advocate-client relationship, that the information on this website is not legal advice, and that I am contacting the chamber of my own accord. I have read the <a href="disclaimer.html">disclaimer</a> and <a href="privacy.html">privacy notice</a>. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <p class="field__error" id="c-ack-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="c-website">Leave this field empty</label>
+            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="startedAt" value="">
+
+          <div class="form-actions">
+            <button class="btn" type="submit"><span class="btn__label">Submit Inquiry</span><span class="btn__icon">{{{icon.arrow}}}</span></button>
+          </div>
+          <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
+
+        <aside class="info-card" aria-label="Office hours, UK contact and map" data-reveal>
+          <ul class="info-list">
+            <li>{{{icon.clock}}}<span>Office hours</span><div><ul class="hours">{{{html.hoursRows}}}</ul><p>{{contact.hoursNote}} Closed on Sundays and public holidays.</p></div></li>
+            <li>{{{icon.pin}}}<span>Address</span><address>{{{html.addressInline}}}</address></li>
+            <li>{{{icon.globe}}}<span>{{contact.uk.label}}</span><div class="info-list__lines"><a href="tel:{{=contact.uk.phoneE164}}">{{contact.uk.phoneDisplay}}</a><a href="mailto:{{=contact.uk.email}}">{{contact.uk.email}}</a></div></li>
+          </ul>
+          <div class="map" data-map data-query="{{=urls.mapQuery}}">
+            <div class="map__placeholder">
+              {{{icon.pin}}}
+              <p class="map__title">Map</p>
+              <p class="map__text">The map is provided by Google Maps and loads only when you choose to view it.</p>
+              <button class="btn btn--sm btn--plain btn--ghost" type="button" data-map-load>Show map</button>
+              <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query={{=urls.mapQuery}}" target="_blank" rel="noopener">Open in Google Maps <span class="visually-hidden">(opens in a new tab)</span>{{{icon.arrowUR}}}</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>

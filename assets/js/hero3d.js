@@ -1,8 +1,8 @@
 /* Hero centrepiece: procedural gold scales of justice on a navy plinth.
    Reacts to pointer (parallax), drag (spin) and scroll (window.__heroProgress).
    Falls back to the static image already in the markup if WebGL is missing. */
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import * as THREE from '../vendor/three/three.module.min.js';
+import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
 
 const stage = document.querySelector('[data-hero-stage]');
 if (stage) {

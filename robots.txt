@@ -1,0 +1,74 @@
+# robots.txt for https://fasiuddinadvocate.com
+# Search engines and AI answer engines are explicitly welcome to crawl and cite this site.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: Bingbot
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: GPTBot
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: Applebot
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+User-agent: *
+Allow: /
+Disallow: /server/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /send-mail.php
+
+Sitemap: https://fasiuddinadvocate.com/sitemap.xml

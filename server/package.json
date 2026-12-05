@@ -1,0 +1,24 @@
+{
+  "name": "chamber-website-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express + Nodemailer backend for the chamber website's inquiry and awards forms.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:site": "node ../tools/build.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "nodemailer": "^10.6.3"
+  }
+}

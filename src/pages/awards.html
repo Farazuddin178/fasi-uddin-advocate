@@ -1,0 +1,238 @@
+<!--meta
+{
+  "title": "Advocate Excellence Awards 2026, Taj Deccan, Hyderabad | Nominations & Guest Registration",
+  "description": "Advocate Excellence Awards 2026 at Taj Deccan, Banjara Hills, Hyderabad: 30 awards in 15 categories across three groups, selection criteria, ceremony schedule, nominations (last date 11 December 2026) and guest registration.",
+  "crumb": "Advocate Excellence Awards 2026",
+  "priority": 0.9,
+  "changefreq": "weekly",
+  "ogImage": "assets/img/justice.webp",
+  "ogTitle": "Advocate Excellence Awards 2026 · Taj Deccan, Hyderabad",
+  "preload": "assets/img/justice.webp",
+  "scripts": ["assets/vendor/qrcode.min.js", "assets/js/forms.js", "assets/js/awards.js"]
+}
+-->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="hero__ring hero__ring--b" aria-hidden="true"></div>
+      <div class="hero__watermark" aria-hidden="true"><span data-drift="-10">AWARDS</span><span></span></div>
+      <div class="container page-hero__grid">
+        <div class="page-hero__intro">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">{{awards.name}}</li></ol></nav>
+          <span class="eyebrow" data-reveal>{{awards.tagline}}</span>
+          <h1 class="display" id="page-title" data-split>Advocate Excellence <em>Awards 2026</em></h1>
+          <p class="lede" data-reveal>Recognising the work and service of advocates across Telangana. Organised by {{awards.organiser}}.</p>
+          <ul class="event-facts" data-reveal-group>
+            <li>{{{icon.calendar}}}<span><span class="event-facts__label">Date &amp; time</span><strong>{{awards.date}}, {{awards.time}}</strong></span></li>
+            <li>{{{icon.pin}}}<span><span class="event-facts__label">Venue</span><strong>{{awards.venueName}}, {{awards.venueStreet}}, {{awards.venueLocality}}</strong></span></li>
+            <li>{{{icon.scales}}}<span><span class="event-facts__label">Last date for nominations</span><strong data-deadline-text>{{awards.nominationDeadline}}</strong></span></li>
+          </ul>
+          <div class="page-hero__actions" data-reveal>
+            {{{html.portalButton}}}
+            <a class="link-arrow" href="#register">Register as a guest {{{icon.arrowDown}}}</a>
+          </div>
+        </div>
+        <figure class="portrait" data-reveal="image" data-tilt="5">
+          <img src="assets/img/justice.webp" alt="A gilded statue of Lady Justice holding the scales" width="1024" height="683" fetchpriority="high" data-parallax="5">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Award groups">
+      <div class="marquee">
+        <div class="marquee__track">{{{html.awardMarquee}}}</div>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="overview">
+          <div>
+            <span class="eyebrow" data-reveal>About the Event</span>
+            <h2 class="h2" id="overview-title" data-split>An evening honouring <em>the Bar.</em></h2>
+            <p class="lede" data-reveal>A recognition initiative for the dedication, achievements and service of advocates across Telangana. Fifteen categories in three groups are each awarded twice: once to a man and once to a woman advocate.</p>
+          </div>
+          <dl class="stats" data-reveal-group>{{{html.awardStats}}}</dl>
+        </div>
+        <div class="pillars pillars--3" data-reveal-group>{{{html.awardPillars}}}</div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="head head--center">
+          <span class="eyebrow" data-reveal>Awards &amp; Recognition</span>
+          <h2 class="h2" id="categories-title" data-split>30 awards in <em>three groups.</em></h2>
+          <p class="lede" data-reveal>Every category is awarded to one man and one woman advocate (marked M&nbsp;&middot;&nbsp;W).</p>
+        </div>
+        <div class="award-groups" data-reveal-group>{{{html.awardGroups}}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nominate" aria-labelledby="nominate-title" tabindex="-1">
+      <div class="container nominate">
+        <div>
+          <span class="eyebrow" data-reveal>Nominations Are Open</span>
+          <h2 class="h2" id="nominate-title" data-split>How to <em>nominate.</em></h2>
+          <p class="lede" data-reveal>Nominations are accepted through the official nomination portal.</p>
+          <ol class="nom-steps" data-reveal-group>{{{html.nominationSteps}}}</ol>
+          <ul class="nom-notes" data-reveal-group>{{{html.nominationNotes}}}</ul>
+          <div class="deadline" data-deadline data-reveal>
+            <i class="ph-light ph-hourglass-medium" aria-hidden="true"></i>
+            <div>
+              <p class="deadline__label">Last date for nominations</p>
+              <p class="deadline__date">{{awards.nominationDeadline}}</p>
+            </div>
+          </div>
+          <p class="nominate__cta" data-reveal>{{{html.portalButton}}}</p>
+        </div>
+
+        <aside class="qr-card" aria-labelledby="qr-title" data-reveal data-tilt="4">
+          <h3 class="qr-card__title" id="qr-title">Scan to nominate</h3>
+          <div class="qr-card__code" id="award-qr" data-url="{{=urls.registration}}" role="img" aria-label="QR code that opens the Advocate Excellence Awards 2026 nomination portal"></div>
+          <p class="qr-card__url">Opens the official nomination portal (Google Apps Script)</p>
+          <div class="qr-card__actions">
+            <button class="btn btn--sm btn--plain" type="button" data-qr-download disabled>Download QR (PNG)</button>
+            <button class="btn btn--sm btn--plain btn--ghost" type="button" data-copy="{{=urls.registration}}">Copy link</button>
+          </div>
+          <p class="qr-card__status" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="selection" aria-labelledby="selection-title">
+      <div class="container selection">
+        <div>
+          <span class="eyebrow" data-reveal>Selection &amp; Evaluation</span>
+          <h2 class="h2" id="selection-title" data-split>How nominations <em>are assessed.</em></h2>
+          <p class="lede" data-reveal>A Selection Committee reviews every nomination and scores it out of 100 on five criteria.</p>
+          <p class="selection__note" data-reveal>{{{icon.seal}}}<span>Every nominee's enrolment is verified with the Bar Council before scoring.</span></p>
+        </div>
+        <figure class="criteria-chart" data-reveal>
+          <figcaption class="criteria-chart__caption">Points awarded per criterion (total 100)</figcaption>
+          <ol class="criteria-chart__list">{{{html.criteria}}}
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--band" id="schedule" aria-labelledby="schedule-title">
+      <div class="container schedule-venue">
+        <div>
+          <span class="eyebrow" data-reveal>The Awards Evening</span>
+          <h2 class="h2" id="schedule-title" data-split>The <em>programme.</em></h2>
+          <p class="lede" data-reveal>{{awards.date}}, from {{awards.time}}.</p>
+          <ol class="timeline" data-reveal-group>{{{html.schedule}}}</ol>
+        </div>
+        <div class="venue" id="venue" data-reveal data-tilt="4">
+          <span class="eyebrow">Venue</span>
+          <h3 class="h3">{{awards.venueName}}</h3>
+          <address>{{awards.venueStreet}}, {{awards.venueLocality}}, {{contact.region}}</address>
+          <dl class="venue__facts">
+            <div><dt>Time</dt><dd>{{awards.time}}</dd></div>
+            <div><dt>Guests</dt><dd>{{awards.guests}}</dd></div>
+          </dl>
+          <p>{{awards.seatsNote}} Please carry your confirmation and a photo identity card; members of the bar may carry their Bar Council identity card.</p>
+          <a class="link-arrow" href="#register">Register as a guest {{{icon.arrowDown}}}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="organisers" aria-labelledby="organisers-title">
+      <div class="container organisers">
+        <div class="host" data-reveal>
+          <span class="eyebrow">Your Host</span>
+          <div class="host__card" data-tilt="4">
+            <span class="host__mono" aria-hidden="true">MF</span>
+            <div>
+              <h3 class="h3">{{awards.host.name}}</h3>
+              <p class="host__role">{{awards.host.role}}, Hyderabad</p>
+            </div>
+          </div>
+          <blockquote class="host__quote"><p>Hosting an evening to honour the advocates who serve justice every day.</p></blockquote>
+        </div>
+        <div>
+          <span class="eyebrow" data-reveal>Host &amp; Organisers</span>
+          <h2 class="h2" id="organisers-title" data-split>The people behind <em>the initiative.</em></h2>
+          <ul class="orgs" data-reveal-group>{{{html.organisers}}}</ul>
+          <div class="media" data-reveal>
+            <p class="media__label">Official media partners</p>
+            <ul class="media__list">{{{html.mediaPartners}}}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="register" aria-labelledby="register-title" tabindex="-1">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow" data-reveal>Register as a Guest</span>
+          <h2 class="h2" id="register-title" data-split>Attend the <em>awards evening.</em></h2>
+          <p class="lede" data-reveal>{{awards.seatsNote}} Register below and the organising committee will confirm your seat by email.</p>
+        </div>
+
+        <div class="register">
+          <aside class="contact-card" aria-labelledby="queries-title" data-reveal>
+            <h3 class="contact-card__title" id="queries-title">For queries</h3>
+            <ul class="info-list">
+              <li>{{{icon.phone}}}<span>Call / WhatsApp</span><span><a href="tel:{{=awards.contactPhoneE164}}">{{awards.contactPhoneDisplay}}</a> &middot; <a href="https://wa.me/{{=awards.contactWhatsApp}}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
+              <li>{{{icon.mail}}}<span>Email</span><a href="mailto:{{=awards.contactEmail}}">{{{html.awardsEmail}}}</a></li>
+              <li>{{{icon.pin}}}<span>Venue</span><strong>{{awards.venueName}}, {{awards.venueStreet}}, {{awards.venueLocality}}</strong></li>
+            </ul>
+            <p class="muted">To nominate an advocate, use the <a class="link-arrow" href="#nominate">nomination portal</a>.</p>
+          </aside>
+
+          <form class="form-card" id="award-form" data-form="award" action="{{=urls.awardEndpoint}}" method="post" novalidate aria-labelledby="award-form-title" data-reveal>
+            <h3 class="form-card__title" id="award-form-title">Guest registration</h3>
+            <p class="form-card__intro">Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+            <input type="hidden" name="registrationType" value="attendance">
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="aw-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input id="aw-name" name="fullName" type="text" autocomplete="name" required minlength="2" maxlength="100">
+                <p class="field__error" id="aw-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="aw-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="aw-email" name="email" type="email" autocomplete="email" required maxlength="254">
+                <p class="field__error" id="aw-email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="aw-phone">Phone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+                <input id="aw-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" maxlength="20" data-validate="phone">
+                <p class="field__error" id="aw-phone-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="aw-org">Chamber or organisation</label>
+                <input id="aw-org" name="organisation" type="text" autocomplete="organization" maxlength="150">
+                <p class="field__error" id="aw-org-error" hidden></p>
+              </div>
+              <div class="field field--full">
+                <label for="aw-enrol">Bar Council enrolment no. (if you are an advocate)</label>
+                <input id="aw-enrol" name="enrolmentNo" type="text" maxlength="40" aria-describedby="aw-enrol-hint">
+                <p class="field__hint" id="aw-enrol-hint">For example TS/1234/2015.</p>
+                <p class="field__error" id="aw-enrol-error" hidden></p>
+              </div>
+              <div class="field field--full">
+                <label class="check" for="aw-consent">
+                  <input id="aw-consent" name="consent" type="checkbox" value="yes" required>
+                  <span>I confirm that these details are accurate, and I consent to their use by the organising committee to process my registration, as described in the <a href="privacy.html">privacy notice</a>. <span class="req" aria-hidden="true">*</span></span>
+                </label>
+                <p class="field__error" id="aw-consent-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label for="aw-website">Leave this field empty</label>
+              <input id="aw-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="startedAt" value="">
+
+            <div class="form-actions">
+              <button class="btn" type="submit"><span class="btn__label">Register to Attend</span><span class="btn__icon">{{{icon.arrow}}}</span></button>
+            </div>
+            <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>

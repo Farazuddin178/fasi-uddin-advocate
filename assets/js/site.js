@@ -1,25 +1,9 @@
-/* Shared runtime for every page: theme, nav, smooth scroll, reveals,
-   3D tilt, counters, page curtain and the consultation dialog. */
+/* Shared runtime for every page: theme, smooth scroll, navigation, page
+   curtain, reveals, parallax, counters, 3D tilt, magnetic buttons, copy
+   buttons, the BCI Rule 36 disclaimer dialog and the click-to-load map.
+   GSAP, ScrollTrigger and Lenis are self-hosted (assets/vendor). */
 (function () {
   'use strict';
-
-  var CONTACT_EMAIL = 'fasiuddinadvocate@gmail.com';
-  var CONTACT_PHONE = '+91 8142550969';
-  var ANALYTICS_URL = 'https://fasi-law-chamber.onrender.com';
-
-  /* Optional EmailJS delivery. Fill these in to send requests without the
-     visitor's mail app; until then requests open a pre-filled email. */
-  var EMAILJS = { publicKey: '', serviceId: '', templateId: '' };
-
-  var SERVICES = [
-    ['criminal-defense', 'Criminal Defense'],
-    ['civil-litigation', 'Civil Litigation'],
-    ['family-law', 'Family Law'],
-    ['corporate-law', 'Corporate Law'],
-    ['estate-planning', 'Estate Planning'],
-    ['real-estate', 'Real Estate Law'],
-    ['other', 'Other']
-  ];
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,11 +20,6 @@
       if (value === undefined) return localStorage.getItem(key);
       localStorage.setItem(key, value);
     } catch (e) { return null; }
-  }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
   }
 
   /* ---------- Theme ---------- */
@@ -87,7 +66,7 @@
   function initAnchors() {
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
-      if (!a || a.hasAttribute('data-consult')) return;
+      if (!a || e.defaultPrevented) return;
       var id = a.getAttribute('href');
       if (id.length < 2) return;
       var target = document.getElementById(id.slice(1));
@@ -95,6 +74,7 @@
       e.preventDefault();
       scrollToTarget(target);
       history.replaceState(null, '', id);
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
     });
     if (location.hash) {
       var t = document.getElementById(location.hash.slice(1));
@@ -107,7 +87,7 @@
     var nav = $('.nav');
     if (!nav) return;
     var sentinel = document.createElement('div');
-    sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none;';
+    sentinel.className = 'nav-sentinel';
     sentinel.setAttribute('aria-hidden', 'true');
     document.body.prepend(sentinel);
     new IntersectionObserver(function (entries) {
@@ -136,7 +116,7 @@
       menu.inert = !open;
       openBtn.setAttribute('aria-expanded', String(open));
       document.body.classList.toggle('menu-open', open);
-      if (lenis) open ? lenis.stop() : lenis.start();
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
       if (open) setTimeout(function () { closeBtn.focus(); }, 300);
       else openBtn.focus({ preventScroll: true });
     };
@@ -161,7 +141,7 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-consult')) return;
+      if (a.target === '_blank' || a.hasAttribute('download')) return;
       var url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
       if (url.pathname === location.pathname && url.hash) return;
@@ -189,7 +169,7 @@
             frag.appendChild(outer);
           });
           child.replaceWith(frag);
-        } else if (child.nodeType === 1 && child.tagName !== 'BR') walk(child);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR' && !child.classList.contains('placeholder')) walk(child);
       });
     };
     walk(el);
@@ -200,8 +180,6 @@
   function initReveals() {
     if (!hasGsap || !root.classList.contains('motion')) {
       root.classList.add('motion-ready');
-      $$('[data-reveal], [data-reveal-group] > *').forEach(function (el) { el.style.opacity = 1; });
-      $$('[data-split]').forEach(function (el) { el.style.visibility = 'visible'; });
       return;
     }
     var introDelay = 0.75; // matches the curtain lift
@@ -280,12 +258,7 @@
     $$('[data-count]').forEach(function (el) {
       var target = parseFloat(el.dataset.count);
       var suffix = el.dataset.suffix || '';
-      var pad = el.dataset.pad ? parseInt(el.dataset.pad, 10) : 0;
-      var fmt = function (v) {
-        var n = Math.round(v).toLocaleString('en-IN');
-        while (n.length < pad) n = '0' + n;
-        return n + suffix;
-      };
+      var fmt = function (v) { return Math.round(v).toLocaleString('en-IN') + suffix; };
       if (!hasGsap || reduce) { el.textContent = fmt(target); return; }
       var obj = { v: 0 };
       el.textContent = fmt(0);
@@ -342,200 +315,110 @@
 
   /* ---------- Copy to clipboard ---------- */
   function initCopy() {
-    $$('[data-copy]').forEach(function (btn) {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      var value = btn.getAttribute('data-copy');
       var label = btn.querySelector('span');
       var original = label ? label.textContent : '';
-      btn.addEventListener('click', function () {
-        var done = function (text) {
-          btn.classList.add('is-done');
-          if (label) label.textContent = text;
-          setTimeout(function () { btn.classList.remove('is-done'); if (label) label.textContent = original; }, 1600);
-        };
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(btn.dataset.copy).then(function () { done('Copied'); }, function () { done('Select it'); });
-        } else done('Select it');
-      });
-    });
-  }
-
-  /* ---------- Sending requests ---------- */
-  function sendRequest(subject, lines) {
-    var body = lines.join('\n');
-    var useEmailJs = window.emailjs && EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId;
-    if (useEmailJs) {
-      emailjs.init(EMAILJS.publicKey);
-      return emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, {
-        to_email: CONTACT_EMAIL, subject: subject, message: body
-      }).then(function () { return 'sent'; }, function () { return openMail(subject, body); });
-    }
-    return Promise.resolve(openMail(subject, body));
-  }
-  function openMail(subject, body) {
-    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    return 'mailto';
-  }
-
-  function validateFields(fields) {
-    var firstBad = null;
-    fields.forEach(function (input) {
-      var err = document.getElementById(input.id + '-error');
-      var filled = input.value.trim() !== '';
-      var ok = input.type === 'checkbox'
-        ? input.checked
-        : input.checkValidity() && (filled || !input.required);
-      input.setAttribute('aria-invalid', String(!ok));
-      if (err) err.classList.toggle('is-visible', !ok);
-      if (!ok && !firstBad) firstBad = input;
-    });
-    if (firstBad) firstBad.focus();
-    return !firstBad;
-  }
-
-  /* ---------- Consultation dialog ---------- */
-  var consultDialog = null;
-  function serviceOptions(selected) {
-    return '<option value="">Select a service</option>' + SERVICES.map(function (s) {
-      return '<option value="' + s[0] + '"' + (s[0] === selected ? ' selected' : '') + '>' + s[1] + '</option>';
-    }).join('');
-  }
-  function field(id, label, control, required, hint) {
-    return '<div class="field' + (control.indexOf('textarea') > -1 ? ' full' : '') + '">' +
-      '<label for="' + id + '">' + label + (required ? ' <span class="req" aria-hidden="true">*</span>' : '') + '</label>' +
-      control +
-      (hint ? '<p class="field__hint" id="' + id + '-hint">' + hint + '</p>' : '') +
-      '<p class="field__error" id="' + id + '-error">' + (required ? 'Please complete this field.' : 'Please check this field.') + '</p></div>';
-  }
-  function buildConsult() {
-    var today = new Date().toISOString().split('T')[0];
-    var d = document.createElement('dialog');
-    d.className = 'modal';
-    d.id = 'consult-dialog';
-    d.setAttribute('aria-labelledby', 'consult-title');
-    d.setAttribute('data-lenis-prevent', '');
-    d.innerHTML =
-      '<div class="modal__inner">' +
-      '<button type="button" class="icon-btn modal__close" data-close aria-label="Close"><i class="ph ph-x"></i></button>' +
-      '<div data-consult-form>' +
-      '<h2 class="modal__title" id="consult-title">Schedule Consultation</h2>' +
-      '<p class="muted" style="margin:0">Three short steps. All information is kept confidential.</p>' +
-      '<ol class="steps"><li class="is-active">Contact info</li><li>Case details</li><li>Schedule</li></ol>' +
-      '<form novalidate>' +
-      '<div class="step is-active" data-step="1"><div class="form-grid">' +
-      field('c-first', 'First name', '<input class="input" id="c-first" name="firstName" autocomplete="given-name" required aria-describedby="c-first-error">', true) +
-      field('c-last', 'Last name', '<input class="input" id="c-last" name="lastName" autocomplete="family-name" required aria-describedby="c-last-error">', true) +
-      field('c-email', 'Email', '<input class="input" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-error">', true) +
-      field('c-phone', 'Phone', '<input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="c-phone-error">', false) +
-      '</div><div class="step__nav"><button type="button" class="btn btn--plain" data-next>Next step</button></div></div>' +
-      '<div class="step" data-step="2">' +
-      field('c-service', 'Legal service needed', '<select class="input" id="c-service" name="service" required aria-describedby="c-service-error">' + serviceOptions() + '</select>', true) +
-      field('c-details', 'Case details', '<textarea class="input" id="c-details" name="details" rows="4" required aria-describedby="c-details-hint c-details-error"></textarea>', true, 'A brief description is enough. Avoid sharing sensitive documents here.') +
-      field('c-urgency', 'Urgency level', '<select class="input" id="c-urgency" name="urgency"><option value="standard">Standard</option><option value="urgent">Urgent</option><option value="emergency">Emergency</option></select>', false) +
-      '<div class="step__nav"><button type="button" class="btn btn--ghost btn--plain" data-prev>Previous</button><button type="button" class="btn btn--plain" data-next>Next step</button></div></div>' +
-      '<div class="step" data-step="3"><div class="form-grid">' +
-      field('c-date', 'Preferred date', '<input class="input" id="c-date" name="date" type="date" min="' + today + '" required aria-describedby="c-date-error">', true) +
-      field('c-time', 'Preferred time', '<select class="input" id="c-time" name="time" required aria-describedby="c-time-error"><option value="">Select a time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option></select>', true) +
-      '</div>' +
-      field('c-type', 'Consultation type', '<select class="input" id="c-type" name="type"><option value="phone">Phone Consultation</option><option value="video">Video Call</option><option value="office">Office Visit</option></select>', false) +
-      '<div class="step__nav"><button type="button" class="btn btn--ghost btn--plain" data-prev>Previous</button><button type="submit" class="btn btn--plain">Request consultation</button></div></div>' +
-      '</form></div>' +
-      '<div class="success" data-consult-success hidden></div>' +
-      '</div>';
-    document.body.appendChild(d);
-
-    var form = $('form', d);
-    var steps = $$('.step', d);
-    var marks = $$('.steps li', d);
-    var go = function (n) {
-      steps.forEach(function (s, i) { s.classList.toggle('is-active', i === n); });
-      marks.forEach(function (m, i) {
-        m.classList.toggle('is-active', i === n);
-        m.classList.toggle('is-done', i < n);
-      });
-      var first = $('input, select, textarea', steps[n]);
-      if (first) first.focus();
-    };
-    var current = function () { return steps.findIndex(function (s) { return s.classList.contains('is-active'); }); };
-
-    d.addEventListener('click', function (e) {
-      if (e.target === d || e.target.closest('[data-close]')) d.close();
-      if (e.target.closest('[data-next]')) {
-        var i = current();
-        if (validateFields($$('[required], input[type=email], input[type=tel]', steps[i]))) go(i + 1);
+      var card = btn.closest('.qr-card');
+      var status = card && card.querySelector('.qr-card__status');
+      var done = function (ok) {
+        if (status) status.textContent = ok ? 'Link copied to the clipboard.' : 'Copy failed. Please copy the link manually.';
+        btn.classList.add('is-done');
+        if (label) label.textContent = ok ? 'Copied' : 'Select it';
+        setTimeout(function () { btn.classList.remove('is-done'); if (label) label.textContent = original; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = value; ta.setAttribute('readonly', ''); ta.className = 'copy-buffer';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
       }
-      if (e.target.closest('[data-prev]')) go(current() - 1);
     });
-    d.addEventListener('close', function () { if (lenis) lenis.start(); });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!validateFields($$('[required]', steps[2]))) return;
-      var data = Object.fromEntries(new FormData(form));
-      var serviceName = (SERVICES.find(function (s) { return s[0] === data.service; }) || ['', data.service])[1];
-      var typeName = $('#c-type option:checked', d).textContent;
-      var dateText = new Date(data.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-      var btn = $('button[type=submit]', form);
-      btn.disabled = true;
-      btn.textContent = 'Preparing...';
-      sendRequest('New Consultation Request - ' + serviceName, [
-        'Name: ' + data.firstName + ' ' + data.lastName,
-        'Email: ' + data.email,
-        'Phone: ' + (data.phone || '-'),
-        '',
-        'Service needed: ' + serviceName,
-        'Urgency: ' + data.urgency,
-        '',
-        'Case details:',
-        data.details,
-        '',
-        'Preferred date: ' + dateText,
-        'Preferred time: ' + data.time,
-        'Consultation type: ' + typeName
-      ]).then(function (how) {
-        var success = $('[data-consult-success]', d);
-        success.innerHTML =
-          '<div class="success__icon"><i class="ph ph-check"></i></div>' +
-          '<h2 class="modal__title" style="margin:0">' + (how === 'sent' ? 'Request received' : 'Almost done') + '</h2>' +
-          '<p class="muted" style="margin:0;max-width:44ch">' + (how === 'sent'
-            ? 'Thank you. We will contact you to confirm your appointment.'
-            : 'Your email app has opened with this request addressed to ' + CONTACT_EMAIL + '. Press send there to deliver it.') + '</p>' +
-          '<dl><dt>Date</dt><dd>' + escapeHtml(dateText) + '</dd><dt>Time</dt><dd>' + escapeHtml(data.time) + '</dd><dt>Type</dt><dd>' + escapeHtml(typeName) + '</dd></dl>' +
-          '<p class="muted" style="margin:0">Prefer to talk? Call <a href="tel:+918142550969" style="font-weight:700;color:var(--ink)">' + CONTACT_PHONE + '</a></p>' +
-          '<button type="button" class="btn btn--plain" data-close>Close</button>';
-        $('[data-consult-form]', d).hidden = true;
-        success.hidden = false;
-        btn.disabled = false;
-        btn.textContent = 'Request consultation';
-      });
-    });
-    return d;
   }
-  function openConsult(service) {
-    if (!consultDialog) consultDialog = buildConsult();
-    var d = consultDialog;
-    var formWrap = $('[data-consult-form]', d);
-    if (formWrap.hidden) {
-      $('form', d).reset();
-      formWrap.hidden = false;
-      $('[data-consult-success]', d).hidden = true;
-      $$('.step', d).forEach(function (s, i) { s.classList.toggle('is-active', i === 0); });
-      $$('.steps li', d).forEach(function (m, i) { m.classList.toggle('is-active', i === 0); m.classList.remove('is-done'); });
-    }
-    if (service) $('#c-service', d).value = service;
+
+  /* ---------- BCI Rule 36 disclaimer ---------- */
+  // The page content stays in the DOM (and indexable); the dialog only overlays it.
+  function initDisclaimer() {
+    var KEY = 'bciDisclaimerAccepted';
+    var dialog = document.getElementById('bci-disclaimer');
+    var accepted = function () { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+    var remember = function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ask again next page */ } };
+    if (!dialog || accepted()) return;
+
+    var acceptBtn = dialog.querySelector('[data-bci-accept]');
+    var exitBtn = dialog.querySelector('[data-bci-exit]');
+    var native = typeof dialog.showModal === 'function';
+    var agreed = false;
+
+    var close = function () {
+      if (native) dialog.close();
+      else { dialog.removeAttribute('open'); dialog.classList.remove('is-fallback'); document.body.classList.remove('has-modal-fallback'); }
+      document.body.classList.remove('modal-open');
+      if (lenis) lenis.start();
+      var main = document.getElementById('main');
+      if (main) main.focus({ preventScroll: true });
+    };
+
+    // A choice is required: Escape does not dismiss the dialog. Browsers may
+    // ignore preventDefault() on "cancel" before any user gesture, so if the
+    // dialog closes without agreement it is opened again.
+    dialog.addEventListener('cancel', function (e) { e.preventDefault(); });
+    dialog.addEventListener('keydown', function (e) { if (e.key === 'Escape') e.preventDefault(); });
+    dialog.addEventListener('close', function () {
+      if (!agreed && native) { dialog.showModal(); acceptBtn.focus(); }
+    });
+    acceptBtn.addEventListener('click', function () {
+      agreed = true; remember(); close();
+      document.dispatchEvent(new CustomEvent('bci:accepted'));
+    });
+    exitBtn.addEventListener('click', function () {
+      if (document.referrer && window.history.length > 1) window.history.back();
+      else window.location.href = 'https://www.google.com/';
+    });
+
+    document.body.classList.add('modal-open');
     if (lenis) lenis.stop();
-    d.showModal();
-  }
-  function initConsult() {
-    document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-consult]');
-      if (!t) return;
-      if (typeof HTMLDialogElement !== 'function') return; // falls back to the link href
-      e.preventDefault();
-      openConsult(t.dataset.consult || '');
-    });
+    if (native) dialog.showModal();
+    else {
+      dialog.setAttribute('open', '');
+      dialog.classList.add('is-fallback');
+      document.body.classList.add('has-modal-fallback');
+      dialog.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var f = dialog.querySelectorAll('a[href], button:not([disabled])');
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+    acceptBtn.focus();
   }
 
-  /* ---------- Footer year ---------- */
-  function initYear() { $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); }); }
+  /* ---------- Click-to-load map ---------- */
+  function initMap() {
+    var map = $('[data-map]');
+    if (!map) return;
+    var loadBtn = map.querySelector('[data-map-load]');
+    if (!loadBtn) return;
+    loadBtn.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://maps.google.com/maps?q=' + map.getAttribute('data-query') + '&z=15&output=embed';
+      iframe.title = 'Map showing the chamber location';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.setAttribute('allowfullscreen', '');
+      map.querySelector('.map__placeholder').remove();
+      map.appendChild(iframe);
+      iframe.focus();
+    });
+  }
 
   /* ---------- Boot ---------- */
   initTheme();
@@ -550,19 +433,8 @@
   initTilt();
   initMagnetic();
   initCopy();
-  initConsult();
-  initYear();
+  initDisclaimer();
+  initMap();
 
-  window.Site = {
-    lenis: lenis,
-    reduce: reduce,
-    hasGsap: hasGsap,
-    openConsult: openConsult,
-    sendRequest: sendRequest,
-    validateFields: validateFields,
-    currentTheme: currentTheme,
-    email: CONTACT_EMAIL,
-    phone: CONTACT_PHONE,
-    analyticsUrl: ANALYTICS_URL
-  };
+  window.Site = { lenis: lenis, reduce: reduce, hasGsap: hasGsap, currentTheme: currentTheme };
 })();
