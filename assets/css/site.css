@@ -809,6 +809,11 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .ph.ph-map-trifold:before { content: "\e31a"; }
 .ph.ph-youtube-logo:before { content: "\e4fc"; }
 .ph-light.ph-youtube-logo:before { content: "\e4fc"; }
+.ph.ph-instagram-logo:before, .ph-light.ph-instagram-logo:before { content: "\e2d0"; }
+.ph.ph-facebook-logo:before, .ph-light.ph-facebook-logo:before { content: "\e226"; }
+.ph.ph-x-logo:before, .ph-light.ph-x-logo:before { content: "\e4bc"; }
+.ph.ph-threads-logo:before, .ph-light.ph-threads-logo:before { content: "\ed9e"; }
+.ph.ph-linkedin-logo:before, .ph-light.ph-linkedin-logo:before { content: "\e2ee"; }
 .ph.ph-globe-hemisphere-west:before, .ph-light.ph-globe-hemisphere-west:before { content: "\e28c"; }
 .info-list .info-list__lines { display: grid; gap: 0.15rem; }
 .ph-light.ph-map-trifold:before { content: "\e31a"; }
@@ -909,6 +914,14 @@ mark.placeholder { background: color-mix(in srgb, var(--gold) 20%, transparent);
 .footer__particulars div { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .footer__particulars dt { color: var(--band-muted); }
 .footer__particulars dd { margin: 0; color: var(--band-ink); }
+.footer ul.footer__social { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.footer__social a {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(201, 169, 110, 0.35); color: var(--band-ink); font-size: 1.15rem;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.footer__social a:hover, .footer__social a:focus-visible { background: #c9a96e; border-color: #c9a96e; color: #1a2332; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .footer__social a { transition: none; } .footer__social a:hover { transform: none; } }
 .footer__bottom ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .footer mark.placeholder { color: var(--band-ink); }
 .footer__disclaimer a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }

@@ -23,11 +23,42 @@
     "photo": "assets/img/advocate.webp",
     "profiles": [
       "https://www.google.com/maps?cid=12991820426173857430",
+      "https://www.instagram.com/fasiuddinadvocate2015/",
+      "https://www.facebook.com/mohammed.fasiuddin.779205",
+      "https://x.com/MOHAMMEDadvx",
+      "https://www.threads.com/@fasiuddinadvocate2015",
       "https://www.youtube.com/@advocatefasiuddin3512"
     ],
     "youtube": "https://www.youtube.com/@advocatefasiuddin3512",
     "chamberDescription": "Fasi Law Chamber is the chamber of Mohammed Fasi Uddin, LL.B., MBA, Advocate, enrolled with the Bar Council of Telangana (Enrolment No. TS/2153/2015) and in practice since 2015. The chamber is at LIC Colony, New Malakpet, Hyderabad. The advocate appears before the High Court for the State of Telangana, the City Civil Court, Hyderabad, the Nampally Criminal Courts and the Family Courts, Hyderabad. Areas of practice: criminal law, civil litigation, family law, property and revenue disputes, constitutional and writ petitions, and corporate advisory and documentation. Meetings at the chamber are by prior appointment. This profile is published for information only, in accordance with the Bar Council of India Rules.",
-    "experienceDisplay": "10+"
+    "experienceDisplay": "10+",
+    "social": [
+      {
+        "name": "Instagram",
+        "icon": "instagram-logo",
+        "url": "https://www.instagram.com/fasiuddinadvocate2015/"
+      },
+      {
+        "name": "Facebook",
+        "icon": "facebook-logo",
+        "url": "https://www.facebook.com/mohammed.fasiuddin.779205"
+      },
+      {
+        "name": "X",
+        "icon": "x-logo",
+        "url": "https://x.com/MOHAMMEDadvx"
+      },
+      {
+        "name": "Threads",
+        "icon": "threads-logo",
+        "url": "https://www.threads.com/@fasiuddinadvocate2015"
+      },
+      {
+        "name": "YouTube",
+        "icon": "youtube-logo",
+        "url": "https://www.youtube.com/@advocatefasiuddin3512"
+      }
+    ]
   },
   "contact": {
     "phoneE164": "+918142550969",

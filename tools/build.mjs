@@ -463,7 +463,10 @@ ${body.trim()}
             <div><dt>Enrolled with</dt><dd>${esc(A.barCouncil)}</dd></div>
             <div><dt>Enrolment No.</dt><dd>${text(A.enrolmentNo)}</dd></div>
             <div><dt>${String(A.enrolmentDate).includes('/') ? 'Date' : 'Year'} of enrolment</dt><dd>${text(A.enrolmentDate)}</dd></div>
-          </dl>
+          </dl>${(A.social || []).length ? `
+          <ul class="footer__social" aria-label="Social profiles">
+            ${A.social.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer me" aria-label="${esc(s.name)} (opens in a new tab)" title="${esc(s.name)}"><i class="ph ph-${esc(s.icon)}" aria-hidden="true"></i></a></li>`).join('\n            ')}
+          </ul>` : ''}
         </div>
         <div>
           <h2>Areas of Practice</h2>
@@ -489,8 +492,7 @@ ${body.trim()}
             <li>${ICON.mail}<a href="mailto:${esc(C.email)}">${esc(C.email)}</a></li>
             <li>${ICON.clock}<span>${esc(C.hoursDisplay)}</span></li>${C.uk ? `
             <li>${ICON.globe}<span>UK: <a href="tel:${esc(C.uk.phoneE164)}">${esc(C.uk.phoneDisplay)}</a><br><a href="mailto:${esc(C.uk.email)}">${esc(C.uk.email)}</a></span></li>` : ''}${C.googleMapsUrl ? `
-            <li>${ICON.map}<a href="${esc(C.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">Directions on Google Maps</a></li>` : ''}${A.youtube ? `
-            <li>${ICON.youtube}<a href="${esc(A.youtube)}" target="_blank" rel="noopener noreferrer">YouTube channel</a></li>` : ''}
+            <li>${ICON.map}<a href="${esc(C.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">Directions on Google Maps</a></li>` : ''}
           </ul>
         </div>
       </div>
