@@ -1,5 +1,5 @@
 /* Inquiry and awards forms: client-side validation, then fetch() to the
-   backend (Node /api/* or PHP send-mail.php, see site.config.json -> api).
+   backend (Google Apps Script web app, Node /api/* or PHP send-mail.php; see site.config.json -> api).
    Without JavaScript the forms still post to the same endpoint. */
 (function () {
   'use strict';
@@ -150,10 +150,15 @@
       var controller = 'AbortController' in window ? new AbortController() : null;
       var timer = setTimeout(function () { if (controller) controller.abort(); }, TIMEOUT_MS);
 
+      var payload = serialise(form);
+      var appsScript = CFG.backend === 'appsscript';
+      if (appsScript) payload.form = kind;
       fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(serialise(form)),
+        // Apps Script cannot answer a CORS preflight, so it gets a "simple" text/plain request.
+        headers: appsScript ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        redirect: 'follow',
         signal: controller ? controller.signal : undefined,
         credentials: 'omit',
       })

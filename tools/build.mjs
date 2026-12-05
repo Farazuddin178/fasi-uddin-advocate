@@ -74,12 +74,18 @@ const addressLines = [C.streetAddress, `${C.locality}, ${C.region} ${C.postalCod
 const fullAddress = addressLines.join(', ');
 const api = cfg.api || {};
 const apiBase = (api.base || '').replace(/\/+$/, '');
-const endpoints = api.backend === 'php'
+const APPS_SCRIPT = api.backend === 'appsscript';
+const APPS_SCRIPT_URL = APPS_SCRIPT && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(apiBase) ? apiBase : '';
+const endpoints = APPS_SCRIPT
+  ? (APPS_SCRIPT_URL ? { contact: `${APPS_SCRIPT_URL}?form=contact`, award: `${APPS_SCRIPT_URL}?form=award` } : { contact: '/api/contact', award: '/api/award-registration' })
+  : api.backend === 'php'
   ? { contact: `${apiBase || ''}${apiBase ? '/' : ''}send-mail.php?form=contact`, award: `${apiBase || ''}${apiBase ? '/' : ''}send-mail.php?form=award` }
   : { contact: `${apiBase}/api/contact`, award: `${apiBase}/api/award-registration` };
 const registrationUrl = real(AW.nominationPortalUrl) || `${SITE}/awards.html#register`;
 const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const apiOrigin = (() => { try { return apiBase ? new URL(apiBase).origin : ''; } catch { return ''; } })();
+const apiOrigin = APPS_SCRIPT
+  ? (APPS_SCRIPT_URL ? 'https://script.google.com https://script.googleusercontent.com' : '')
+  : (() => { try { return apiBase ? new URL(apiBase).origin : ''; } catch { return ''; } })();
 const NOSCRIPT_CSS = '.nav__burger{display:none!important}@media (max-width:1120px){.nav{position:static;height:auto}.nav__inner{flex-wrap:wrap;padding-block:.75rem}.nav__primary{order:3;width:100%}.nav__links{display:flex!important;flex-wrap:wrap;gap:.5rem 1.25rem}}';
 const cspHash = (css) => `'sha256-${createHash('sha256').update(css).digest('base64')}'`;
 const GA_ID = /^G-[A-Z0-9]+$/.test((cfg.analytics || {}).ga4MeasurementId || '') ? cfg.analytics.ga4MeasurementId : '';
@@ -123,6 +129,15 @@ const html = {
   qualifications: A.qualifications.map((q) => `<li>${text(q)}</li>`).join(''),
   memberships: A.memberships.map((m) => `<li>${text(m)}</li>`).join(''),
   experienceCount: parseInt(A.experienceDisplay, 10) || 0,
+  privacyTechnical: APPS_SCRIPT
+    ? '<li><strong>Technical data:</strong> forms are received by a Google Apps Script service in the chamber&rsquo;s Google account. Google processes your IP address to deliver the request; the chamber does not see or keep it.</li>'
+    : '<li><strong>Technical data:</strong> the server that receives a form temporarily records your IP address to prevent spam and abuse (rate limiting). It is not used to identify you.</li>',
+  privacyDelivery: APPS_SCRIPT
+    ? '<p>Form submissions are sent over an encrypted connection to a Google Apps Script service in the chamber&rsquo;s Google account. Each submission is saved as a row in a Google Sheet that only the chamber can open, and is delivered to the chamber by email. Submissions and emails are kept only as long as needed for the purpose they were sent for, or as required by law, and are then deleted.</p>'
+    : '<p>Form submissions are sent over an encrypted connection to the chamber&rsquo;s mail server and delivered by email to the chamber. The website does not keep a separate database of submissions. Emails are kept only as long as needed for the purpose they were sent for, or as required by law, and are then deleted.</p>',
+  privacyProcessor: APPS_SCRIPT
+    ? '<li><strong>Google</strong> (Apps Script, Google Sheets and Gmail, in the chamber&rsquo;s own account) receives, stores and delivers form submissions.</li>'
+    : '<li>The chamber&rsquo;s <strong>email and hosting providers</strong> process form submissions in order to deliver them.</li>',
   cookiePolicy: GA_ID
     ? '<p id="analytics"><strong>Visitor statistics.</strong> If, and only if, you choose <em>Allow</em> in the visitor statistics notice, this website loads Google Analytics, which sets cookies (named <code>_ga</code>) to count visits and see which pages are read. Google signals and advertising features are switched off. If you choose <em>No thanks</em>, nothing is loaded from Google. Your choice is saved in your browser&rsquo;s local storage, and you can change it at any time from the <em>Cookie settings</em> link at the foot of every page. Google&rsquo;s handling of this data is described in its privacy policy at policies.google.com/privacy.</p>'
     : '<p id="analytics">This website does not use advertising or analytics cookies.</p>',
@@ -641,6 +656,28 @@ window.SITE_CONFIG = ${JSON.stringify({
   },
 }, null, 2)};
 `);
+
+// Google Apps Script form receiver: constants from the config + shared logic.
+if (APPS_SCRIPT) {
+  mkdirSync(join(ROOT, 'apps-script'), { recursive: true });
+  const asConfig = {
+    siteName: cfg.siteName,
+    siteUrl: SITE,
+    awardsName: AW.name,
+    mailTo: api.mailTo || C.email,
+    mailToAwards: api.mailToAwards || AW.contactEmail || C.email,
+    minFillMs: 3000,
+    maxPerTenMinutes: 30,
+    maxPerEmailPerHour: 3,
+    practiceAreas: Object.fromEntries([...cfg.practiceAreas.map((p) => [p.id, p.name]), ['other', 'Other / general inquiry']]),
+  };
+  write('apps-script/Code.gs', `/* Generated by tools/build.mjs from site.config.json and tools/apps-script-body.gs.
+ * Paste this whole file into the Apps Script editor of the chamber's Google Sheet. */
+
+var CONFIG = ${JSON.stringify(asConfig, null, 2)};
+
+${read('tools/apps-script-body.gs')}`);
+}
 
 // RFC 9116 security contact. Expires one year after the build.
 mkdirSync(join(ROOT, '.well-known'), { recursive: true });

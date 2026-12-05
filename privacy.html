@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'sha256-veQhM7yXsWM04T5kXpTIFMmmFQeGXoJtJZujvkIPYNA='; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self'; frame-src https://maps.google.com https://www.google.com; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'sha256-veQhM7yXsWM04T5kXpTIFMmmFQeGXoJtJZujvkIPYNA='; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://maps.google.com https://www.google.com; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy Notice | Mohammed Fasi Uddin, Advocate, Hyderabad</title>
   <meta name="description" content="How the website of Mohammed Fasi Uddin, Advocate, Hyderabad collects, uses, stores and protects personal data submitted through its inquiry and awards forms.">
@@ -28,10 +28,10 @@
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
-  <script src="assets/js/boot.js?v=54042d4baa"></script>
+  <script src="assets/js/boot.js?v=84c1fb8b90"></script>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=54042d4baa">
+  <link rel="stylesheet" href="assets/css/site.css?v=84c1fb8b90">
   <noscript><style>.nav__burger{display:none!important}@media (max-width:1120px){.nav{position:static;height:auto}.nav__inner{flex-wrap:wrap;padding-block:.75rem}.nav__primary{order:3;width:100%}.nav__links{display:flex!important;flex-wrap:wrap;gap:.5rem 1.25rem}}</style></noscript>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -457,7 +457,7 @@
           <li><strong>Inquiry form:</strong> your name, email address, phone number (optional), the subject or area of practice you select, your message, and your acknowledgement of the disclaimer.</li>
           <li><strong>Awards guest registration:</strong> your name, email address, phone number, chamber or organisation and, optionally, your Bar Council enrolment number.</li>
           <li><strong>Award nominations</strong> are not collected on this website. They are made on the official nomination portal, which runs on Google Apps Script and is operated by the organisers of the Advocate Excellence Awards 2026 (Fasi Law Chamber and Serving Hearts Foundation). Data entered there is processed by Google on the organisers' behalf, under Google's terms.</li>
-          <li><strong>Technical data:</strong> the server that receives a form temporarily records your IP address to prevent spam and abuse (rate limiting). It is not used to identify you.</li>
+          <li><strong>Technical data:</strong> forms are received by a Google Apps Script service in the chamber&rsquo;s Google account. Google processes your IP address to deliver the request; the chamber does not see or keep it.</li>
         </ul>
         <p>Please do not submit sensitive information, such as health or financial details, or confidential facts of a legal matter, through the website.</p>
 
@@ -470,7 +470,7 @@
         <p>We rely on your consent, given when you submit a form, and on legitimate uses permitted by law. Your data is not sold, is not used for marketing, and is not used to solicit work.</p>
 
         <h2>4. How forms are delivered</h2>
-        <p>Form submissions are sent over an encrypted connection to the chamber's mail server and delivered by email to the chamber. The website does not keep a separate database of submissions. Emails are kept only as long as needed for the purpose they were sent for, or as required by law, and are then deleted.</p>
+        <p>Form submissions are sent over an encrypted connection to a Google Apps Script service in the chamber&rsquo;s Google account. Each submission is saved as a row in a Google Sheet that only the chamber can open, and is delivered to the chamber by email. Submissions and emails are kept only as long as needed for the purpose they were sent for, or as required by law, and are then deleted.</p>
 
         <h2>5. Cookies and storage</h2>
         <p id="analytics"><strong>Visitor statistics.</strong> If, and only if, you choose <em>Allow</em> in the visitor statistics notice, this website loads Google Analytics, which sets cookies (named <code>_ga</code>) to count visits and see which pages are read. Google signals and advertising features are switched off. If you choose <em>No thanks</em>, nothing is loaded from Google. Your choice is saved in your browser&rsquo;s local storage, and you can change it at any time from the <em>Cookie settings</em> link at the foot of every page. Google&rsquo;s handling of this data is described in its privacy policy at policies.google.com/privacy.</p>
@@ -481,7 +481,7 @@
           <li>Typefaces, icons, the 3D graphics library, the animation libraries and the QR code library are served from this website itself; no third-party scripts, fonts or trackers load when you browse it.</li>
           <li><strong>Google Maps</strong> loads on the contact page only when you choose &ldquo;Show map&rdquo;.</li>
           <li><strong>Google Apps Script</strong> hosts the awards nomination portal, which opens only when you follow the nomination link or scan the QR code.</li>
-          <li>The chamber's <strong>email and hosting providers</strong> process form submissions in order to deliver them.</li>
+          <li><strong>Google</strong> (Apps Script, Google Sheets and Gmail, in the chamber&rsquo;s own account) receives, stores and delivers form submissions.</li>
         </ul>
         <p>These providers process limited technical data, such as your IP address, under their own privacy policies.</p>
 
@@ -570,12 +570,12 @@
       <button class="btn btn--sm btn--ghost btn--plain" type="button" data-consent-deny>No thanks</button>
     </div>
   </aside>
-  <script src="assets/js/config.js?v=54042d4baa" defer></script>
+  <script src="assets/js/config.js?v=84c1fb8b90" defer></script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/site.js?v=54042d4baa" defer></script>
-  <script src="assets/js/analytics.js?v=54042d4baa" defer></script>
+  <script src="assets/js/site.js?v=84c1fb8b90" defer></script>
+  <script src="assets/js/analytics.js?v=84c1fb8b90" defer></script>
   
 </body>
 </html>

@@ -351,8 +351,10 @@
     "ga4MeasurementId": "G-5NMG25F158"
   },
   "api": {
-    "$comment": "backend: 'node' posts to {base}/api/contact and {base}/api/award-registration; 'php' posts to {base}/send-mail.php. Leave base empty when the forms are served from the same origin as the backend.",
-    "backend": "node",
-    "base": ""
+    "$comment": "backend: 'appsscript' posts both forms to the Google Apps Script web app in base (the URL ending in /exec; the script is generated at apps-script/Code.gs). 'node' posts to {base}/api/contact and {base}/api/award-registration; 'php' posts to {base}/send-mail.php. mailTo / mailToAwards are the inboxes the Apps Script sends to.",
+    "backend": "appsscript",
+    "base": "https://script.google.com/macros/s/AKfycbwdvhtSoz33XKeo98AbgpCYZJtKBIAFmynDAxaHBR83A3bUp0QDXEcoMudxn8Kuu7W_8A/exec",
+    "mailTo": "fasiuddinadvocate@gmail.com",
+    "mailToAwards": "advocateexcellenceawards@gmail.com"
   }
 }

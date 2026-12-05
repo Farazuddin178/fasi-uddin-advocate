@@ -75,6 +75,18 @@ Article text lives in `src/pages/insights.html`. Update the `data-published` / `
 
 ## 3. Hosting options
 
+### Current setup: GitHub Pages + Google Apps Script forms (free, never sleeps)
+
+`"api": { "backend": "appsscript", "base": "<web app URL ending in /exec>", "mailTo": "...", "mailToAwards": "..." }`
+
+The build writes `apps-script/Code.gs` (constants from the config + `tools/apps-script-body.gs`). It validates both forms, applies the honeypot / timing / link checks and simple rate limits, saves every submission to a Google Sheet (tabs "Contact inquiries" and "Awards registrations", formula-injection safe) and emails it with Reply-To set to the sender. One-time setup, signed in to the chamber's Google account:
+
+1. Create a Google Sheet → **Extensions → Apps Script** → paste the whole of `apps-script/Code.gs` → Save.
+2. **Deploy → New deployment → Web app**, *Execute as: Me*, *Who has access: Anyone* → Deploy → allow the permissions.
+3. Put the Web app URL in `api.base`, run `node tools/build.mjs` and push. The build adds `script.google.com` and `script.googleusercontent.com` to the CSP automatically.
+
+If the practice areas or inboxes change, rebuild, paste the new `Code.gs` and use **Deploy → Manage deployments → Edit → New version** so the URL stays the same. Consumer Gmail allows about 100 Apps Script emails a day; beyond that submissions are still saved to the Sheet.
+
 ### A. Node.js host (Render, Railway, a VPS…): pages and API on one origin
 
 ```bash
@@ -88,7 +100,7 @@ npm start                   # http://localhost:3000
 
 For local testing without a mail server, set `MAIL_DRY_RUN=true` in `.env`. Emails are then printed to the console instead of being sent.
 
-### B. GitHub Pages (current hosting) + API elsewhere
+### B. GitHub Pages + Node API elsewhere
 
 GitHub Pages cannot run server code. Deploy `server/` to a Node host (e.g. Render, with root directory `server`, start command `npm start`). On that host set `ALLOWED_ORIGINS=https://fasiuddinadvocate.com` and `TRUST_PROXY=1`, then:
 
