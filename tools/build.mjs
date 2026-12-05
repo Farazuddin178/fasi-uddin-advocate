@@ -191,7 +191,6 @@ const html = {
             </li>`).join(''),
   nominationSteps: AW.nominationSteps.map((s) => `<li><strong>${esc(s.name)}</strong><span>${esc(s.text)}</span></li>`).join(''),
   nominationNotes: AW.nominationNotes.map((s) => `<li>${esc(s)}</li>`).join(''),
-  mediaPartners: AW.mediaPartners.map((m) => `<li>${esc(m)}</li>`).join(''),
   organisers: AW.organisers.map((o) => `<li><span class="org__role">Organised by</span><strong>${esc(o)}</strong></li>`).join('')
     + `<li><span class="org__role">Event managed by</span><strong>${esc(AW.managedBy)}</strong></li>`,
   categoryOptions: AW.groups.map((g) => `<optgroup label="${esc(g.name)}">${g.categories.map((c) => `<option value="${esc(slug(c))}">${esc(c)}</option>`).join('')}</optgroup>`).join(''),
